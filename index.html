@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEFITECH - Fiche Prospect</title>
+<style>
+  :root {
+    --primary: #0b5ed7;
+    --primary-dark: #084298;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1c2530;
+    --muted: #64748b;
+    --border: #dbe1ea;
+    --success: #16a34a;
+    --error: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px 16px 60px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 24px; }
+  header h1 { font-size: 1.4rem; margin: 0 0 4px; color: var(--primary-dark); }
+  header p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 20px rgba(20,30,60,0.06);
+    border: 1px solid var(--border);
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 16px; }
+  .field.full { grid-column: 1 / -1; }
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  label .req { color: var(--error); }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(11,94,215,0.12);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  button:hover { background: var(--primary-dark); }
+  button:disabled { background: #9db8e0; cursor: not-allowed; }
+  .status {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .status.show { display: block; }
+  .status.success { background: #ecfdf3; color: var(--success); border: 1px solid #bbf7d0; }
+  .status.error { background: #fef2f2; color: var(--error); border: 1px solid #fecaca; }
+  .footer-note { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Institut Polytechnique DEFITECH</h1>
+    <p>Fiche de renseignement — Nouveaux bacheliers &amp; prospects</p>
+  </header>
+
+  <div class="card">
+    <form id="prospectForm">
+      <div class="grid">
+        <div class="field">
+          <label>Nom <span class="req">*</span></label>
+          <input type="text" name="nom" required>
+        </div>
+        <div class="field">
+          <label>Prénom <span class="req">*</span></label>
+          <input type="text" name="prenom" required>
+        </div>
+        <div class="field">
+          <label>Téléphone <span class="req">*</span></label>
+          <input type="tel" name="telephone" required placeholder="+228 ...">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email">
+        </div>
+        <div class="field">
+          <label>Sexe</label>
+          <select name="sexe">
+            <option value="">-- Choisir --</option>
+            <option value="Masculin">Masculin</option>
+            <option value="Féminin">Féminin</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Date de naissance</label>
+          <input type="date" name="dateNaissance">
+        </div>
+        <div class="field">
+          <label>Ville / Quartier</label>
+          <input type="text" name="ville">
+        </div>
+        <div class="field">
+          <label>Année d'obtention du BAC</label>
+          <input type="number" name="anneeBac" min="2015" max="2030" placeholder="2026">
+        </div>
+        <div class="field">
+          <label>Série du BAC</label>
+          <select name="serieBac">
+            <option value="">-- Choisir --</option>
+            <option value="A4">A4</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="F">F</option>
+            <option value="G">G</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Mention obtenue</label>
+          <select name="mentionBac">
+            <option value="">-- Choisir --</option>
+            <option value="Passable">Passable</option>
+            <option value="Assez Bien">Assez Bien</option>
+            <option value="Bien">Bien</option>
+            <option value="Très Bien">Très Bien</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Établissement d'obtention du BAC</label>
+          <input type="text" name="etablissementBac" placeholder="Ex: Lycée de ...">
+        </div>
+        <div class="field full">
+          <label>Filière souhaitée à DEFITECH</label>
+          <select name="filiere">
+            <option value="">-- Choisir --</option>
+            <optgroup label="Licence">
+              <option value="Intelligence Artificielle et Big Data">Intelligence Artificielle et Big Data</option>
+              <option value="Systemes et Reseaux Informatiques">Systèmes et Réseaux Informatiques</option>
+              <option value="Logistique et Transport">Logistique et Transport</option>
+              <option value="Genie Logiciel">Génie Logiciel</option>
+              <option value="Genie Civil">Génie Civil</option>
+              <option value="Genie Electrique">Génie Électrique</option>
+              <option value="Comptabilite Finance">Comptabilité Finance</option>
+              <option value="Gestion Commerciale">Gestion Commerciale</option>
+              <option value="Communication des Organisations">Communication des Organisations</option>
+              <option value="Publicite et Arts Graphiques">Publicité et Arts Graphiques</option>
+              <option value="Assistant Administratif">Assistant Administratif</option>
+              <option value="Communication Digitale">Communication Digitale</option>
+            </optgroup>
+            <optgroup label="Master">
+              <option value="Master Genie Logiciel">Génie Logiciel (Master)</option>
+              <option value="Master Systemes et Reseaux Informatiques">Systèmes et Réseaux Informatiques (Master)</option>
+            </optgroup>
+            <optgroup label="Licence cours du soir">
+              <option value="Soir - Transport Logistique et Prestation L3">Transport, Logistique et Prestation (L3)</option>
+              <option value="Soir - Genie Logiciel L3">Génie Logiciel (L3)</option>
+              <option value="Soir - Systemes et Reseaux Informatiques L3">Systèmes et Réseaux Informatiques (L3)</option>
+              <option value="Soir - Comptabilite Fiscalite">Comptabilité-Fiscalité (L1, L2, L3)</option>
+              <option value="Soir - Assistant Administratif L3">Assistant Administratif (L3)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Comment avez-vous connu DEFITECH ?</label>
+          <select name="source">
+            <option value="">-- Choisir --</option>
+            <option value="Reseaux sociaux">Réseaux sociaux</option>
+            <option value="Bouche a oreille">Bouche à oreille</option>
+            <option value="Affiche/Panneau">Affiche / Panneau</option>
+            <option value="Ambassadeur/Etudiant">Ambassadeur / Étudiant DEFITECH</option>
+            <option value="Salon/Forum">Salon / Forum d'orientation</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Message / Remarques</label>
+          <textarea name="message" placeholder="Questions, disponibilités, remarques..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">Envoyer ma fiche</button>
+      <div class="status" id="statusBox"></div>
+    </form>
+  </div>
+
+  <p class="footer-note">Vos informations sont utilisées uniquement dans le cadre du suivi des admissions DEFITECH.</p>
+</div>
+
+<script>
+/* =======================================================
+   CONFIGURATION GITHUB - A REMPLIR AVANT MISE EN LIGNE
+   ======================================================= */
+const GITHUB_OWNER  = "GNAMALO";   // ex: "amouzou-kossi"
+const GITHUB_REPO   = "defitech-prospects";              // ex: "defitech-prospects"
+const GITHUB_BRANCH = "main";
+const GITHUB_TOKEN  = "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";  // token fine-grained, contenu: read/write, limité à ce repo
+/* ======================================================= */
+
+const form = document.getElementById('prospectForm');
+const statusBox = document.getElementById('statusBox');
+const submitBtn = document.getElementById('submitBtn');
+
+function showStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = 'status show ' + type;
+}
+
+function toBase64Utf8(str) {
+  return btoa(unescape(encodeURIComponent(str)));
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Envoi en cours...';
+
+  const formData = new FormData(form);
+  const entry = {};
+  formData.forEach((value, key) => { entry[key] = value; });
+  entry.dateSoumission = new Date().toISOString();
+
+  const safeNom = (entry.nom || 'inconnu').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  const timestamp = entry.dateSoumission.replace(/[:.]/g, '-');
+  const fileName = `prospects/${timestamp}_${safeNom}.json`;
+
+  const content = toBase64Utf8(JSON.stringify(entry, null, 2));
+
+  try {
+    const response = await fetch(
+      `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${fileName}`,
+      {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${GITHUB_TOKEN}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: `Nouvelle fiche prospect: ${entry.nom} ${entry.prenom}`,
+          content: content,
+          branch: GITHUB_BRANCH
+        })
+      }
+    );
+
+    if (response.ok) {
+      showStatus('Merci ! Votre fiche a bien été envoyée.', 'success');
+      form.reset();
+    } else {
+      const err = await response.json();
+      console.error(err);
+      showStatus("Erreur lors de l'envoi. Vérifiez la configuration GitHub ou réessayez.", 'error');
+    }
+  } catch (err) {
+    console.error(err);
+    showStatus('Erreur réseau. Vérifiez votre connexion et réessayez.', 'error');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Envoyer ma fiche';
+  }
+});
+</script>
+</body>
+</html>
